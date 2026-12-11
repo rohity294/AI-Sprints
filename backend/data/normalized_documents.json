@@ -1,0 +1,182 @@
+[
+    {
+        "metadata": {
+            "source_id": "KB-001",
+            "title": "Enterprise Complaint Management Policy",
+            "document_type": "Policy",
+            "version": "3.0",
+            "effective_date": "2026-01-01 00:00:00",
+            "access_label": "Internal",
+            "status": "Approved",
+            "relative_path": "01_Current_Approved_Policies/KB-001_Enterprise_Complaint_Management_Policy.docx",
+            "checksum": "e36cd02d5ca9161a8da428666f386bf51f05579b3d7657ea407f01d88c6f859f",
+            "ingested_at": "2026-11-30 14:23:03.421933"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "KB-002",
+            "title": "Escalation, Approval and Decision Authority Standard",
+            "document_type": "Policy",
+            "version": "2.1",
+            "effective_date": "2026-02-15 00:00:00",
+            "access_label": "Restricted",
+            "status": "Approved",
+            "relative_path": "01_Current_Approved_Policies/KB-002_Escalation_Approval_and_Decision_Authority_Standard.docx",
+            "checksum": "ac281cb6e47c15460cb1789aea38bbd776eb544ea15e63f62197aa787b722bb1",
+            "ingested_at": "2026-11-30 14:23:03.422653"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "KB-003",
+            "title": "Fee, Charge and Interest Complaint Playbook",
+            "document_type": "Playbook",
+            "version": "2.0",
+            "effective_date": "2026-03-01 00:00:00",
+            "access_label": "Internal",
+            "status": "Approved",
+            "relative_path": "02_Operational_Playbooks/KB-003_Fee_Charge_and_Interest_Complaint_Playbook.docx",
+            "checksum": "09198c23088a92e7ef08ca9eaccda607cddf939aa7a1e3d0cacc191cc4783d08",
+            "ingested_at": "2026-11-30 14:23:03.422737"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "KB-004",
+            "title": "Digital Banking and Account Access Operations Guide",
+            "document_type": "Guide",
+            "version": "2.0",
+            "effective_date": "2026-03-20 00:00:00",
+            "access_label": "Internal",
+            "status": "Approved",
+            "relative_path": "02_Operational_Playbooks/KB-004_Digital_Banking_and_Account_Access_Operations_Guide.docx",
+            "checksum": "3e51238778a5af282dfc2a058f8667423fb5def50c1c7cc1375ffd8bd42b5076",
+            "ingested_at": "2026-11-30 14:23:03.422791"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "KB-005",
+            "title": "Customer Service, Communication and Accessibility Standard",
+            "document_type": "Policy",
+            "version": "2.0",
+            "effective_date": "2026-04-01 00:00:00",
+            "access_label": "Internal",
+            "status": "Approved",
+            "relative_path": "01_Current_Approved_Policies/KB-005_Customer_Service_Communication_and_Accessibility_Standard.docx",
+            "checksum": "443a7ba261e35adc07d5c034739b35b9a2c53af6043dd7fbdc07e781b04cf1f3",
+            "ingested_at": "2026-11-30 14:23:03.422842"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "KB-006",
+            "title": "Mortgage Servicing Complaint Investigation Playbook",
+            "document_type": "Playbook",
+            "version": "2.0",
+            "effective_date": "2026-04-15 00:00:00",
+            "access_label": "Internal",
+            "status": "Approved",
+            "relative_path": "02_Operational_Playbooks/KB-006_Mortgage_Servicing_Complaint_Investigation_Playbook.docx",
+            "checksum": "d7435c51f6c054c2c2b917b58177b45a0401f9812d1c4da724bbaff4a858f68e",
+            "ingested_at": "2026-11-30 14:23:03.422891"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "KB-007",
+            "title": "Complaint Investigation and Resolution Analyst Playbook",
+            "document_type": "Playbook",
+            "version": "2.0",
+            "effective_date": "2026-05-01 00:00:00",
+            "access_label": "Internal",
+            "status": "Approved",
+            "relative_path": "02_Operational_Playbooks/KB-007_Complaint_Investigation_and_Resolution_Analyst_Playbook.docx",
+            "checksum": "5b59515740e1c7ba6468840fec5fe9847e787516d7d6af8f27bb14fa914b6877",
+            "ingested_at": "2026-11-30 14:23:03.422931"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "KB-008",
+            "title": "AI Governance, Information Security and Audit Standard",
+            "document_type": "Policy",
+            "version": "2.0",
+            "effective_date": "2026-05-15 00:00:00",
+            "access_label": "Restricted",
+            "status": "Approved",
+            "relative_path": "01_Current_Approved_Policies/KB-008_AI_Governance_Information_Security_and_Audit_Standard.docx",
+            "checksum": "9684735137dcf013b7718ff153497492982c6fc82d1886d1f98e3d7f3dce8536",
+            "ingested_at": "2026-11-30 14:23:03.422971"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "KB-009",
+            "title": "Complaint Operations Knowledge Articles and FAQ",
+            "document_type": "FAQ",
+            "version": "1.0",
+            "effective_date": "2026-06-01 00:00:00",
+            "access_label": "Internal",
+            "status": "Approved",
+            "relative_path": "03_Knowledge_Articles_and_FAQ/KB-009_Complaint_Operations_Knowledge_Articles_and_FAQ.docx",
+            "checksum": "394c7da327959ec521aae9d6e5bd98acd61e05837c804fdcb078586c83197ac2",
+            "ingested_at": "2026-11-30 14:23:03.423012"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "KB-010",
+            "title": "Historical Complaint Casebook",
+            "document_type": "Casebook",
+            "version": "1.0",
+            "effective_date": "2026-06-15 00:00:00",
+            "access_label": "Internal",
+            "status": "Approved",
+            "relative_path": "03_Knowledge_Articles_and_FAQ/KB-010_Historical_Complaint_Casebook.docx",
+            "checksum": "6234d8a93bec80d3252ade7a322e8411b9bcf56f7d28ab81c1c18fbc5f1d5103",
+            "ingested_at": "2026-11-30 14:23:03.423053"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "BUL-2026-01",
+            "title": "Operational Bulletin: Approval Threshold Clarification",
+            "document_type": "Bulletin",
+            "version": "1.0",
+            "effective_date": "2026-02-20 00:00:00",
+            "access_label": "Internal",
+            "status": "Approved",
+            "relative_path": "04_Bulletins_and_Versioning/BUL-2026-01_Approval_Threshold_Clarification.docx",
+            "checksum": "e86d93ce2d906d01608b4a7a82e750bbca503ccc30651bce0b53e71cee18cfc3",
+            "ingested_at": "2026-11-30 14:23:03.423095"
+        },
+        "document_exists": true
+    },
+    {
+        "metadata": {
+            "source_id": "BUL-2026-02",
+            "title": "Operational Bulletin: RAG Source and Citation Controls",
+            "document_type": "Bulletin",
+            "version": "1.0",
+            "effective_date": "2026-05-20 00:00:00",
+            "access_label": "Restricted",
+            "status": "Approved",
+            "relative_path": "04_Bulletins_and_Versioning/BUL-2026-02_RAG_Source_and_Citation_Controls.docx",
+            "checksum": "9d24de1ef72cc387ece05cffca73853fe09bcb4e2f0d35c65fe0f29e0508a76c",
+            "ingested_at": "2026-11-30 14:23:03.423147"
+        },
+        "document_exists": true
+    }
+]
