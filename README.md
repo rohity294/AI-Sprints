@@ -8,6 +8,8 @@ uv run fastapi dev /src/backend/main.py
 
 ## Backend database seeding
 
+Before seeding the database, run the app one time to create the `bank.db`, then you can run the seed command.
+
 The seed command clears the existing rows in all SQLModel tables and inserts
 starter data: one employee for each role, one customer and account, two
 complaints, and three complaint-history entries.
