@@ -157,4 +157,4 @@ class ComplaintService:
             return True
         return False
         def get_all_complaints(self, db: Session) -> list[Complaint]:
-                        return self.complaint_repository.get_all_complaints(db)
+                return self.complaint_repository.get_all_complaints(db)
