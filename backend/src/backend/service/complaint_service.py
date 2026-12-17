@@ -156,3 +156,5 @@ class ComplaintService:
         if Decimal(str(account.balance)) > self.TRANSACTION_APPROVAL_THRESHOLDS["HIGH"]:
             return True
         return False
+        def get_all_complaints(self, db: Session) -> list[Complaint]:
+                        return self.complaint_repository.get_all_complaints(db)
