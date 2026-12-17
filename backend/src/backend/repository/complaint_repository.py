@@ -45,4 +45,4 @@ class ComplaintRepository:
         def get_all_complaints(self, db: Session) -> list[Complaint]:
                     complaints = list(db.exec(select(Complaint)).all())
                     logger.info("repository_operation operation=complaint.get_all outcome=success")
-                    return complaints
+			return list(db.exec(select(Complaint)).all())
