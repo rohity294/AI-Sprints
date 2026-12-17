@@ -1,13 +1,14 @@
-# Cloud Build: build the BankCRS backend image and push it to
-# Artifact Registry. Deploy to Cloud Run is done separately so that
-# Cloud SQL and Secret Manager wiring can be reviewed first.
-#
-# Run from the repository root, for example:
-#   gcloud builds submit --config backend/cloudbuild.yaml .
+# Cloud Build: build the BankCRS backend image (with the ChromaDB
+# index baked in using the Gemini secret, passed as a Docker build
+# secret so it is not stored in image layers) and push it to
+# Artifact Registry in Toronto. Deploy to Cloud Run is separate.
 steps:
   - name: gcr.io/cloud-builders/docker
+    secretEnv: ["GEMINI_API_KEY"]
     args:
       - build
+      - --secret
+      - id=gemini_api_key,env=GEMINI_API_KEY
       - -t
       - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:$SHORT_SHA
       - -t
@@ -18,5 +19,9 @@ steps:
 images:
   - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:$SHORT_SHA
   - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:latest
+availableSecrets:
+  secretManager:
+    - versionName: projects/$PROJECT_ID/secrets/gemini-api-key/versions/latest
+      env: GEMINI_API_KEY
 options:
   logging: GCS_ONLY
