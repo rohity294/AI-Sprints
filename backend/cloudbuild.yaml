@@ -1,13 +1,20 @@
-# Cloud Build: build the BankCRS backend image (with the ChromaDB
-# index baked in using the Gemini secret, passed as a Docker build
-# secret so it is not stored in image layers) and push it to
-# Artifact Registry in Toronto. Deploy to Cloud Run is separate.
+# Cloud Build: build the BankCRS image (React frontend + FastAPI
+# backend, ChromaDB index baked in using the Gemini secret passed as
+# a Docker build secret so it is not stored in image layers) and push
+# it to Artifact Registry in Toronto. Build context is the repo root
+# so frontend/ and backend/ are both included. Layer cache is reused
+# from the latest image so frontend-only changes can skip the
+# ChromaDB embedding bake when backend sources are unchanged.
 steps:
   - name: gcr.io/cloud-builders/docker
     env: ["DOCKER_BUILDKIT=1"]
     secretEnv: ["GEMINI_API_KEY"]
     args:
       - build
+      - --cache-from
+      - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:latest
+      - --build-arg
+      - BUILDKIT_INLINE_CACHE=1
       - --secret
       - id=gemini_api_key,env=GEMINI_API_KEY
       - -t
@@ -16,7 +23,7 @@ steps:
       - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:latest
       - -f
       - backend/Dockerfile
-      - backend
+      - .
 images:
   - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:$SHORT_SHA
   - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:latest
