@@ -4,6 +4,7 @@
 # Artifact Registry in Toronto. Deploy to Cloud Run is separate.
 steps:
   - name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
     secretEnv: ["GEMINI_API_KEY"]
     args:
       - build
