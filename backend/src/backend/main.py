@@ -22,7 +22,7 @@ from backend.exceptions.custom_exceptions import (
     DatabaseException,
     ForbiddenRoleException,
     InvalidTransitionException,
-    NotFoundException,
+    DataNotFoundException,
     ValidationException,
 )
 from backend.logging_config import configure_logging, request_id_context
@@ -100,8 +100,8 @@ async def database_exception_handler(request: Request, exc: DatabaseException):
     return JSONResponse(status_code=500, content={"detail": exc.message})
 
 
-@app.exception_handler(NotFoundException)
-async def not_found_exception_handler(request: Request, exc: NotFoundException):
+@app.exception_handler(DataNotFoundException)
+async def not_found_exception_handler(request: Request, exc: DataNotFoundException):
     return JSONResponse(status_code=404, content={"detail": exc.message})
 
 
