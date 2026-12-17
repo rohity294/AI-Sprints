@@ -37,3 +37,10 @@ class DataNotFoundException(DatabaseException):
     """
     def __init__(self, message: str = "Requested data was not found."):
         super().__init__(ExceptionTypes.NOT_FOUND, 404, message)
+
+class ValidationException(Exception):
+        def __init__(self, message: str = "Validation failed."):
+                    self.http_status = ExceptionTypes.BAD_REQUEST
+                    self.http_code = 422
+                    self.message = message
+                    super().__init__(self.message)
