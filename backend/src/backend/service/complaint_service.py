@@ -89,9 +89,9 @@ class ComplaintService:
 
     def update_complaint(self, db: Session, update_request: UpdateComplaintRequest, complaint_id: str) -> ComplaintHistory:
         complaint_model = self.complaint_repository.get_complaint_by_id(db, complaint_id)
-        # employee_model = self.employee_repository.get_employee_by_id(db, complaint_model.assigned_to)
+        employee_model = self.employee_repository.get_employee_by_id(db, update_request.changed_by)
 
-        # self._verify_role(complaint_model.status, employee_model.role)
+        self._verify_role(complaint_model.status, employee_model.role)
         self._is_valid_status_transition(complaint_model.status, update_request.new_status)
 
         # Update the complaint status before committing the history record.
