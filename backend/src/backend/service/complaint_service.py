@@ -2,25 +2,20 @@
 import logging
 import datetime
 from decimal import Decimal
-from typing import Optional
 import uuid
 
 from backend.exceptions.custom_exceptions import ForbiddenRoleException, InvalidTransitionException
-from backend.exceptions.exception_types import ExceptionTypes
 from backend.repository.models.complaint import Complaint
 from backend.schemas.complaint_schemas import CreateComplaintRequest, UpdateComplaintRequest
 from backend.repository.account_repository import AccountRepository
 from backend.repository.complaint_history_repository import ComplaintHistoryRepository
 from backend.repository.complaint_repository import ComplaintRepository
-from backend.repository.complaint_history_repository import ComplaintHistoryRepository
-from backend.repository.account_repository import AccountRepository
 from backend.repository.employee_repository import EmployeeRepository
 from backend.repository.models.account import Account
-from backend.repository.models.complaint import Complaint
 from backend.repository.models.complaint_history import ComplaintHistory
 from backend.repository.models.complaint_status import ComplaintStatus
-from backend.repository.models.employee import Employee, Role
-from sqlmodel import UUID, Session
+from backend.repository.models.employee import Role
+from sqlmodel import Session
 
 logger = logging.getLogger(__name__)
 
