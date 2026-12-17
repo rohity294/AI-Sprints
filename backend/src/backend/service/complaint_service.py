@@ -155,6 +155,6 @@ class ComplaintService:
     def _is_high_transaction(self, account: Account) -> bool:
         if Decimal(str(account.balance)) > self.TRANSACTION_APPROVAL_THRESHOLDS["HIGH"]:
             return True
-return False
+        return False
         def get_all_complaints(self, db: Session) -> list[Complaint]: return self.complaint_repository.get_all_complaints(db)
 # end
