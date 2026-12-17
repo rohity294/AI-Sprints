@@ -1,0 +1,22 @@
+# Cloud Build: build the BankCRS backend image and push it to
+# Artifact Registry. Deploy to Cloud Run is done separately so that
+# Cloud SQL and Secret Manager wiring can be reviewed first.
+#
+# Run from the repository root, for example:
+#   gcloud builds submit --config backend/cloudbuild.yaml .
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:$SHORT_SHA
+      - -t
+      - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:latest
+      - -f
+      - backend/Dockerfile
+      - backend
+images:
+  - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:$SHORT_SHA
+  - northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/bankcrs/bankcrs:latest
+options:
+  logging: GCS_ONLY
