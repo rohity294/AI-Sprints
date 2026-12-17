@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 const CATEGORIES = [
   'ATM_ISSUE', 'CARD_ISSUE', 'CREDIT_CARD', 'DEBIT_CARD', 'FRAUD',
-  'LOAN', 'MORTGAGE', 'ONLINE_BANKING', 'OTHER',
+  'LOAN', 'MORTGAGE', 'ONLINE_BANKING', 'SERVICE', 'PRODUCT', 'BILLING', 'OTHER',
 ];
 
 async function api(path, options = {}) {
@@ -95,7 +95,14 @@ export default function App() {
     e.preventDefault();
     setBusy(true); setError(''); setNotice('');
     try {
-      const payload = { ...form, customer_id: Number(form.customer_id) };
+      const composedMessage = form.subject.trim()
+        ? `${form.subject.trim()}\n\n${form.complaint_text.trim()}`
+        : form.complaint_text.trim();
+      const payload = {
+        customer_id: form.customer_id,
+        category: form.category,
+        customer_message: composedMessage,
+      };
       const result = await api('/complaint/create/agent', { method: 'POST', body: JSON.stringify(payload) });
       setNotice('Investigation started. Result: ' + JSON.stringify(result));
       await loadData();
@@ -117,9 +124,15 @@ export default function App() {
     setBusy(true); setError('');
     try {
       const id = selected.complaint_id || selected.id;
+      const reviewerId = selected.assigned_to || 'EMP-REVIEWER';
       const result = await api('/review/' + id + '/approval', {
         method: 'POST',
-        body: JSON.stringify({ approved, reviewer_comments: approved ? 'Approved in demo UI' : 'Rejected in demo UI' }),
+        body: JSON.stringify({
+          employee_id: reviewerId,
+          status: approved ? 'UNDER_REVIEW' : 'ESCALATED',
+          final_outcome: approved ? 'UPHOLD' : 'DECLINE',
+          comments: approved ? 'Approved in demo UI' : 'Rejected in demo UI',
+        }),
       });
       setNotice('Review decision saved: ' + JSON.stringify(result));
       await loadData();
@@ -130,7 +143,11 @@ export default function App() {
     e.preventDefault();
     setBusy(true); setError(''); setAnswer(null);
     try {
-      setAnswer(await api('/complaints/prompt', { method: 'POST', body: JSON.stringify({ prompt }) }));
+      const userId = selected?.customer_id || form.customer_id || 'demo-user';
+      setAnswer(await api('/complaints/prompt', {
+        method: 'POST',
+        body: JSON.stringify({ user_id: userId, question: prompt }),
+      }));
     } catch (err) { setError(err.message); } finally { setBusy(false); }
   }
 
@@ -187,14 +204,14 @@ export default function App() {
           <section className="card">
             <div className="rowBetween"><h2>Complaints</h2><button onClick={() => loadData()}>Refresh</button></div>
             <table>
-              <thead><tr><th>ID</th><th>Customer</th><th>Category</th><th>Subject</th><th>Status</th><th>Severity</th></tr></thead>
+              <thead><tr><th>ID</th><th>Customer</th><th>Category</th><th>Message</th><th>Status</th><th>Priority</th></tr></thead>
               <tbody>
                 {complaints.map((c) => {
                   const id = c.complaint_id || c.id;
                   return (
                     <tr key={id} onClick={() => openComplaint(id)}>
                       <td>{id}</td><td>{c.customer_id}</td><td>{c.category}</td>
-                      <td>{c.subject || c.title || '—'}</td><td>{c.status || '—'}</td><td>{c.severity || '—'}</td>
+                      <td>{c.customer_message || c.subject || c.title || '—'}</td><td>{c.status || '—'}</td><td>{c.priority || c.severity || '—'}</td>
                     </tr>
                   );
                 })}

@@ -6,6 +6,14 @@ from datetime import datetime
 
 
 class Category(str, Enum):
+    ATM_ISSUE = "ATM_ISSUE"
+    CARD_ISSUE = "CARD_ISSUE"
+    CREDIT_CARD = "CREDIT_CARD"
+    DEBIT_CARD = "DEBIT_CARD"
+    FRAUD = "FRAUD"
+    LOAN = "LOAN"
+    MORTGAGE = "MORTGAGE"
+    ONLINE_BANKING = "ONLINE_BANKING"
     SERVICE = "SERVICE"
     PRODUCT = "PRODUCT"
     BILLING = "BILLING"
