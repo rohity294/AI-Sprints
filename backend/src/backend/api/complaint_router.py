@@ -8,9 +8,9 @@ complaint_router = APIRouter()
 
 complaint_service = ComplaintService()
 
-@complaint_router.get("/complaint/{complaint_id}")
-def get_complaint_by_id(complaint_id: str, db: Session = Depends(get_session)):
-    return complaint_service.get_complaint_by_id(db, complaint_id)
+@complaint_router.get("/complaint/all")
+def get_all_complaints(db: Session = Depends(get_session)):
+    return complaint_service.get_all_complaints(db)
 
 @complaint_router.patch("/complaint/update/{complaint_id}", status_code=201)
 def update_complaint(request: UpdateComplaintRequest, complaint_id: str, db: Session = Depends(get_session)):
@@ -28,3 +28,7 @@ def get_complaint_change_item(complaint_history_id: str, db: Session = Depends(g
 @complaint_router.get("/complaint/change_history/{complaint_id}")
 def get_complaint_change_history(complaint_id: str, db: Session = Depends(get_session)):
     return complaint_service.get_complaint_change_history(db, complaint_id)
+
+@complaint_router.get("/complaint/{complaint_id}")
+def get_complaint_by_id(complaint_id: str, db: Session = Depends(get_session)):
+        return complaint_service.get_complaint_by_id(db, complaint_id)
